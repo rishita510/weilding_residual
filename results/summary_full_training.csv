@@ -1,0 +1,9 @@
+,,rmse,rmse,peak_mae,peak_mae,t85_mae,t85_mae,t53_mae,t53_mae
+,,mean,std,mean,std,mean,std,mean,std
+test_set,model,,,,,,,,
+extrapolation,A_pure_ML,2.12,0.04,3.75,0.11,0.09,0.0,0.17,0.02
+extrapolation,B_rosenthal,44.72,,126.05,,0.99,,2.33,
+extrapolation,C_residual,1.57,0.05,2.8,0.03,0.04,0.0,0.16,0.01
+interpolation,A_pure_ML,0.64,0.02,0.8,0.03,0.2,0.04,0.06,0.0
+interpolation,B_rosenthal,20.63,,53.08,,1.36,,2.12,
+interpolation,C_residual,0.2,0.0,0.25,0.01,0.02,0.01,0.03,0.0
