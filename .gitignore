@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generated data and checkpoints (regenerate with python -m data.generate)
+data/datasets/*_checkpoint.npz
+data/datasets/*.npz
+
+# Keep figures and summary tables, ignore the heavy per-run log if you like
+# results/metrics_long.csv
+
+# Secrets, in case you add any later
+.env
