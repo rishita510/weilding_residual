@@ -1,0 +1,5 @@
+outs:
+- md5: c1a3f80b19268b9f115e31639a103cf2
+  size: 2718928
+  hash: md5
+  path: welding_dataset.npz
