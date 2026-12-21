@@ -72,8 +72,8 @@ PARAM_ORDER = list(PARAM_RANGES.keys())
 # the molten weld pool (>1500 C), where a solid-state heat-conduction model is not
 # meaningful; samples that are too low barely heat the outer probes. We therefore keep
 # only samples inside this window (rejection step on top of the Latin hypercube).
-HEAT_PER_THICKNESS_WINDOW = (40.0, 120.0)
-
+HEAT_PER_THICKNESS_WINDOW = (40.0, 150.0)
+EXTRAP_THRESHOLD = 110.0
 # ----------------------------------------------------------------- evaluation
 T_HI, T_LO = 800.0, 500.0      # t8/5 cooling-time thresholds [C]
 EXTRAP_FRACTION = 0.15         # highest heat-input-per-thickness runs held out as extrapolation test

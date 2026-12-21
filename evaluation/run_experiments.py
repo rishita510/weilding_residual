@@ -46,11 +46,22 @@ def load():
     return params, X, T_fd.reshape(-1, n_t), T_ros.reshape(-1, n_t), run_idx, d["tau"]
 
 
+# def make_splits(params, seed=cfg.SEED):
+#     n = len(params)
+#     order = np.argsort(heat_per_thickness(params))
+#     n_ex = int(round(cfg.EXTRAP_FRACTION * n))
+#     extrap, rest = order[-n_ex:], order[:-n_ex]
+#     rng = np.random.default_rng(seed)
+#     rest = rng.permutation(rest)
+#     n_int, n_val = int(round(cfg.INTERP_FRACTION * n)), int(round(cfg.VAL_FRACTION * n))
+#     return {"extrapolation": extrap, "interpolation": rest[:n_int],
+#             "val": rest[n_int:n_int + n_val], "train": rest[n_int + n_val:]}
+
 def make_splits(params, seed=cfg.SEED):
     n = len(params)
-    order = np.argsort(heat_per_thickness(params))
-    n_ex = int(round(cfg.EXTRAP_FRACTION * n))
-    extrap, rest = order[-n_ex:], order[:-n_ex]
+    e = heat_per_thickness(params)
+    extrap = np.flatnonzero(e > cfg.EXTRAP_THRESHOLD)
+    rest = np.flatnonzero(e <= cfg.EXTRAP_THRESHOLD)
     rng = np.random.default_rng(seed)
     rest = rng.permutation(rest)
     n_int, n_val = int(round(cfg.INTERP_FRACTION * n)), int(round(cfg.VAL_FRACTION * n))

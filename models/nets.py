@@ -31,7 +31,7 @@ class CurveRegressor:
     """Standardises inputs/outputs, trains full-batch with Adam + early stopping."""
 
     def __init__(self, hidden=128, depth=3, lr=3e-3, weight_decay=1e-5,
-                 max_epochs=3000, patience=300, seed=0):
+                 max_epochs=8000, patience=300, seed=0):
         self.hidden, self.depth = hidden, depth
         self.lr, self.weight_decay = lr, weight_decay
         self.max_epochs, self.patience, self.seed = max_epochs, patience, seed
